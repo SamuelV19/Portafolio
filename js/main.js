@@ -1,7 +1,7 @@
 
 /**
- * @param {string} path 
- * @param {string} id 
+ * @param {string} path
+ * @param {string} id
  */
 async function loadComponent(path, id) {
   const response = await fetch(path);
@@ -76,14 +76,20 @@ function initNavbar() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  nav.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      const collapse = nav.querySelector('#navbarNav');
-      if (collapse?.classList.contains('show')) {
-        nav.querySelector('.navbar-toggler')?.click();
-      }
+  const togglerBtn  = nav.querySelector('.navbar-toggler');
+  const collapseEl  = nav.querySelector('#navbarNav');
+
+  if (togglerBtn && collapseEl) {
+    const bsCollapse = new bootstrap.Collapse(collapseEl, { toggle: false });
+
+    togglerBtn.addEventListener('click', () => {
+      bsCollapse.toggle();
     });
-  });
+
+    nav.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => bsCollapse.hide());
+    });
+  }
 }
 
 function initActiveNavLinks() {
